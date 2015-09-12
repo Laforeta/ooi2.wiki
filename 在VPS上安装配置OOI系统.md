@@ -29,8 +29,8 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
     source /srv/ooi2/bin/activate
     pip install -U pip
     pip install -U setuptools
-    pip install -U pycurl
-    pip install -U tornado
+    pip install pycurl
+    pip install tornado
 
 # 获取必须的舰娘游戏文件
 
