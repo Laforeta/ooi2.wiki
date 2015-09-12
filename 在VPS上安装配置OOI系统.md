@@ -6,12 +6,13 @@
 
 VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Windows下Tornado的效率非常低。
 
-# 依赖软件
+# 安装、更新依赖软件
 
 本系统开发时使用了Python 3.4、PyCurl 7.19和Tornado 4.2，因此请尽量保持这些软件处于最新版本。
 
 以Ubuntu 14.04系统为例，请在root权限下运行如下命令安装所有的依赖软件：
 
+    apt-get update && apt-get upgrade
     apt-get install python3-pip python-virtualenv git nginx supervisor libcurl4-openssl-dev
 
 然后运行如下命令获取OOI系统的源代码：
