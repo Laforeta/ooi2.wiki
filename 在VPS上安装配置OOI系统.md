@@ -10,7 +10,7 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
 
 本系统开发时使用了Python 3.4、PyCurl 7.19和Tornado 4.2，因此请尽量保持这些软件处于最新版本。
 
-以Ubuntu 14.04系统为例，请在root权限下运行如下命令安装所有的依赖软件：
+以Ubuntu 14.04系统为例，请以root权限运行以下命令安装所有的依赖软件：
 
     apt-get update && apt-get upgrade
     apt-get install python3-pip python-virtualenv git nginx supervisor libcurl4-openssl-dev
