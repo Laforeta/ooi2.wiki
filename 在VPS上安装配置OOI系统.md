@@ -31,7 +31,58 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
     pip install -U setuptools
     pip install pycurl
     pip install tornado
+    deactivate
 
 # 获取必须的舰娘游戏文件
+
+舰娘系统中有极少数静态文件不适合直接转发，需要OOI系统处理一下再发送给客户端，这部分文件我们需要下载到VPS上。运行以下命令下载相关文件到/srv/_kcs目录中：
+
+    mkdir /srv/_kcs
+    cd /srv/_kcs
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_184_015_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_184_015_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_184_016_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_184_016_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_187_205_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_187_205_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_187_229_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_187_229_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_187_253_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_187_253_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_188_025_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_188_025_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_007_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_007_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_039_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_039_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_071_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_071_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_103_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_103_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_135_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_135_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_167_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_167_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_215_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_215_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_247_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/125_006_189_247_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_105_167_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_105_167_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_023_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_023_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_039_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_039_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_055_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_055_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_071_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_071_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_102_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_209_102_s.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_248_135_l.png
+    wget http://203.104.209.102/kcs/resources/image/world/203_104_248_135_s.png
+    wget http://203.104.209.102/kcs/mainD2.swf
+
+# 配置supervisor
 
 （待续）
