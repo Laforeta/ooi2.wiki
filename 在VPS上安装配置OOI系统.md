@@ -107,4 +107,40 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
 * OOI_PROXY_HOST：指定OOI系统的代理服务器主机名，通常在本地调试的时候使用，比如你在国内调试OOI系统但没法直接登录DMM网站，想用岛风go代理一下；
 * OOI_PROXY_PORT：指定代理服务器的端口号。
 
+了解了上述内容之后我们来设置supervisor，先新建一个配置文件：
+
+    vim /etc/superviosr/conf.d/ooi2.conf
+
+不会用vim的也可以用别的什么编辑器，然后输入以下内容：
+
+    [program:ooi2]
+    command=/srv/ooi2/bin/python3 /srv/ooi2/ooi.py
+    environment=OOI_SECRET="引号里请改成一段随机的字母数字，务必要改！"
+    directory=/srv/ooi2
+    autostart=true
+    autorestart=true
+    user=www-data
+
+其中command行就是运行OOI系统的命令，可以跟上面说的三个参数，例如需要多进程的就在后面加入--mp。
+
+environment行包含了运行OOI系统时的环境变量，可以根据需要增加，多个环境变量都写在这一行，变量之间用分号隔开，例如：
+
+    environment=OOI_SECRET="引号里请改成一段随机的字母数字，务必要改！";OOI_KCS_DOMAIN="my_cdn_domain.com"
+
+配置好这个文件之后就可以启动supervisor服务了：
+
+    service supervisor restart
+
+运行过程中OOI系统的错误日志会输出到形如/var/log/supervisor/ooi2-stderr---supervisor-2Uzl3L.log这样的文件中。
+
+因为supervisor不能很好地管理ooi.py启动的子进程，因此如果使用了多进程模式，重启OOI服务时需要使用下面三条命令才行：
+
+    service supervisor stop
+    killall python3
+    service supervisor start
+
+如果是单进程模式的话直接用service supervisor restart就可以了。
+
+# Nginx配置
+
 （待续）
