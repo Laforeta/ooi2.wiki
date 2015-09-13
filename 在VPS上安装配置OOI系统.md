@@ -127,7 +127,7 @@ environment行包含了运行OOI系统时的环境变量，可以根据需要增
 
     environment=OOI_SECRET="引号里请改成一段随机的字母数字，务必要改！";OOI_KCS_DOMAIN="my_cdn_domain.com"
 
-配置好这个文件之后就可以启动supervisor服务了：
+配置好这个文件之后就可以重启supervisor服务运行OOI系统了：
 
     service supervisor restart
 
@@ -143,4 +143,94 @@ environment行包含了运行OOI系统时的环境变量，可以根据需要增
 
 # Nginx配置
 
-（待续）
+Nginx部分的配置过程就是建立多个配置文件的过程，一共需要3个文件。
+
+/etc/nginx/kcs_upstream.conf文件定义了舰娘静态文件的源，内容如下：
+
+    upstream kcs_backend {
+      server 203.104.209.71:80;
+      server 125.6.184.15:80;
+      server 125.6.184.16:80;
+      server 125.6.187.205:80;
+      server 125.6.187.229:80;
+      server 125.6.187.253:80;
+      server 125.6.188.25:80;
+      server 203.104.248.135:80;
+      server 125.6.189.7:80;
+      server 125.6.189.39:80;
+      server 125.6.189.71:80;
+      server 125.6.189.103:80;
+      server 125.6.189.135:80;
+      server 125.6.189.167:80;
+      server 125.6.189.215:80;
+      server 125.6.189.247:80;
+      server 203.104.209.23:80;
+      server 203.104.209.39:80;
+      server 203.104.209.55:80;
+      server 203.104.209.102:80;
+    }
+
+/etc/nginx/ooi2_proxy.conf文件定义了OOI系统代理，内容如下：
+
+    proxy_pass_header Server;
+    proxy_set_header Host $http_host;
+    proxy_redirect off;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Scheme $scheme;
+    proxy_connect_timeout 2m;
+    proxy_read_timeout 5m;
+    proxy_pass http://127.0.0.1:8000;
+
+这里各种超时时间设定得相对比较长，提督们可以自行修改。
+
+/etc/nginx/site-enable/ooi2.conf定义了一个网站，内容如下：
+
+    include /etc/nginx/kcs_upstream.conf;
+    
+    server {
+      listen 80;
+      server_name 这里填你的域名;
+    
+      location = /favicon.ico {
+        alias /srv/ooi2/static/img/favicon.ico;
+      }
+      location ^~ /static/ {
+        alias /srv/ooi2/static/;
+      }
+      location ^~ /_kcs/ {
+        alias /srv/_kcs/;
+      }
+    
+      location /kcs/ {
+        proxy_pass http://kcs_backend;
+      }
+      location ~ /kcs/resources/image/world/(.*)\.png$ {
+        include /etc/nginx/ooi2_proxy.conf;
+      }
+      location = /kcs/mainD2.swf {
+        include /etc/nginx/ooi2_proxy.conf;
+      }
+    
+      location / {
+        include /etc/nginx/ooi2_proxy.conf;
+      }
+    
+      access_log /var/log/nginx/ooi2-access.log;
+      error_log /var/log/nginx/ooi2-error.log;
+    }
+
+以上给出了一个最基本的nginx配置，各位提督可以自行添加各种高级功能，不再赘述。
+
+完成配置后重启nginx服务：
+
+    service nginx restart
+
+默认安装的Ubuntu 14.04系统并没有打开防火墙，此时打开你的浏览器访问你在nginx中配置的域名，即可使用OOI系统了！
+
+多说一些关于防火墙的内容，通常Ubuntu系统都会自带ufw防火墙，但是并不开启，你可以使用以下语句打开SSH和HTTP端口，然后打开防火墙保护你的VPS：
+
+    ufw allow ssh
+    ufw allow http
+    ufw enable
+
+# 定制页面内容
