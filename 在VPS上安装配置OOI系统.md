@@ -234,3 +234,12 @@ Nginx部分的配置过程就是建立多个配置文件的过程，一共需要
     ufw enable
 
 # 定制页面内容
+
+OOI系统提供了有限的不修改源码而定制页面的功能，在customize目录中建立一些文件能够改变页面上的部分内容：
+
+* title.html：该文件的内容将替代页面的标题；
+* copyrigth.html：该文件的内容将替代页面最低端的版权信息；
+* notice.html：该文件的内容将显示在浏览器模式下游戏Flash的下方，用于给用户提供某些信息、提示，如系统维护时间等；
+* statistic.html：可将CNZZ、Google Analytics等统计访问量的JS代码放在这里。
+
+（完）
