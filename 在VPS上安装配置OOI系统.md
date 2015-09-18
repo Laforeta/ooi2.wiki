@@ -110,7 +110,7 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
 
 了解了上述内容之后我们来设置supervisor，先新建一个配置文件：
 
-    vim /etc/superviosr/conf.d/ooi2.conf
+    vim /etc/supervisor/conf.d/ooi2.conf
 
 不会用vim的也可以用别的什么编辑器，然后输入以下内容：
 
@@ -184,7 +184,7 @@ Nginx部分的配置过程就是建立多个配置文件的过程，一共需要
 
 这里各种超时时间设定得相对比较长，有需要的提督可以自行修改。
 
-/etc/nginx/site-enable/ooi2.conf定义了一个网站，内容如下：
+/etc/nginx/sites-enabled/ooi2.conf定义了一个网站，内容如下：
 
     include /etc/nginx/kcs_upstream.conf;
     
