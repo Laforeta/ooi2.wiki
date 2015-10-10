@@ -161,7 +161,7 @@ A minimum of three configuration files is required for OOI.  This example covers
 
 Timeouts defined here are extremely conservative. In practice they could be reduced to 1000ms or shorter.  
 
-/etc/nginx/site-enabled/ooi2.conf contains configuration for the public-facing side of OOI.  
+/etc/nginx/sites-enabled/ooi2.conf contains configuration for the public-facing side of OOI.  
 
     include /etc/nginx/kcs_upstream.conf;
     
