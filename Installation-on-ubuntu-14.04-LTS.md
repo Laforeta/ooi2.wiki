@@ -1,10 +1,15 @@
 # What is OOI? 
-Online Objects Integration (OOI) is a web-based Kancolle proxy written in Python3 for players outside Japan.
+Online Objects Integration (OOI) is a web-based Kancolle proxy for direct access of Kancolle without interaction with the DMM website. 
 
-OOI works the best on linux or BSD based servers. While it is technically possible to host OOI on a Windows server, performance is very poor as tornado has not been optimised for windows. 
+OOI works the best on linux or BSD based servers. While it is technically possible to host OOI on a Windows server, performance is expected to be poor. 
 
-Code repository:
-https://github.com/kitakamiooi/ooi2
+Source Code repository:
+
+    https://github.com/acgx/ooi2
+
+Source with translations:
+
+    https://github.com/Laforeta/ooi2
 
 ## Installation on Ubuntu
 
@@ -13,12 +18,13 @@ Install the following packages as root:
     apt-get update && apt-get upgrade
     apt-get install gcc python3-dev python3-pip python-virtualenv git nginx supervisor libcurl4-openssl-dev
 
-Clone the source code of OOI: 
+Clone OOI from source repository: 
 
     cd /srv
-    git clone https://github.com/kitakamiooi/ooi2.git
+    git clone https://github.com/Laforeta/ooi2.git
+    git checkout translation
 
-Generate a virtualenv for OOI: 
+Generate a virtualenv for OOI (because Python2 cannot into Python3):
 
     virtualenv -p /usr/bin/python3 --no-site-packages ooi2
 
@@ -97,27 +103,30 @@ The configuration file should contain the following fields:
     autorestart=true
     user=www-data
 
-ooi.py is the main executable script and accepts three arguments:
+ooi.py is the main executable script and accepts the following launch arguments:
 
-* --port the port number listened on by OOI, default is 8000; 
+* --port TCP port number used by the internal proxy controlled by OOI, port 8000 is used by default if not specified;
 * --mp Toggles multithreading; 
- * --debug Toggles debugging in tornado, Multithreading is turned off whenever this option is enabled.  
+* --debug Toggles debugging output in tornado, Multithreading is turned off whenever this argument is used.  
  
-Additional options available under the “environment=” field. Enter these options as a single line delimited by semicolons. 
+Additional options are available as environment variables. Enter these options as a single line delimited by semicolons in  the “environment=” field. 
 * OOI_KCS_DOMAIN: Cache redirection to another domain over HTTP;
 * OOI_KCS_HTTPS_DOMAIN: Cache redirection to another domain over HTTPS;
-* OOI_PROXY_HOST:  Make OOI connect to the internet via another proxy upstream, useful when you need to test new settings from a non-Japanese IP. 
+* OOI_PROXY_HOST:  Make OOI connect via an upstream proxy, useful for debugging
 * OOI_PROXY_PORT: Specifies port number of the upstream proxy. 
 
 Restart supervisor after you have finished editing the config files:
+
     service supervisor restart
     
 If the –mp argument is used to start OOI, additional stops needs to be performed to restart the service reliably: 
+
     service supervisor stop
     killall python3
     service supervisor start
     
 Note that error logs will be saved to
+
     /var/log/supervisor/ 
 
 ## Nginx configuration example
@@ -159,9 +168,9 @@ A minimum of three configuration files is required for OOI.  This example covers
     proxy_read_timeout 5m;
     proxy_pass http://127.0.0.1:8000;
 
-Timeouts defined here are extremely conservative. In practice they could be reduced to 1000ms or shorter.  
+Timeouts defined here are rather conservative. In practice they could be set to 1m or shorter.  
 
-/etc/nginx/sites-enabled/ooi2.conf contains configuration for the public-facing side of OOI.  
+/etc/nginx/sites-enabled/ooi2.conf contains configuration for the public-facing side of OOI. Replace www.exampledomain.com in this template with your own domain name or public IP address. 
 
     include /etc/nginx/kcs_upstream.conf;
     
@@ -201,7 +210,7 @@ Restart nginx service after you finish editing the configuration file:
 
     service nginx restart
 
-Assuming you have no firewalls restricting external access to port 80, the service should not be accessible over your specific host name. 
+Assuming you have no firewalls restricting external access to port 80, the service should now be accessible over your specific host name. 
 
 Optional: Ubuntu server comes with an easy to configure firewalld (ufw). It it highly recommended that you use it for better security. 
 
@@ -219,7 +228,7 @@ Optional: Ubuntu server comes with an easy to configure firewalld (ufw). It it h
 * notice.html - Information panel displayed below the embedded flash module;
 * statistic.html - This is where your analytics/trackers should dwell;
 
-## Known Issues
+## Limitations and Known Issues
 The following functions are not supported and unlikely to be implemented in the near term
     * Facebook/Google logins
     * Make purchases via the item shop
