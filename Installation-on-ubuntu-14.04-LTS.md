@@ -229,8 +229,10 @@ Optional: Ubuntu server comes with an easy to configure firewalld (ufw). It it h
 
 ## Limitations and Known Issues
 The following functions are not supported and unlikely to be implemented in the near term
+
     * Facebook/Google logins
     * Make purchases via the item shop
     * Change signature in ranking
     * Set up in-game ID (Newly registered accounts only)  
+
 Should your account ever get flagged for a password reset, you have to do it via the dmm.com website. 
