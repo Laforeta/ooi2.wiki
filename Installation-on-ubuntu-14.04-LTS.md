@@ -106,7 +106,8 @@ ooi.py is the main executable script and accepts the following launch arguments:
 
 * --port=$TCP_port_number TCP port number OOI will listen for requests, if not specified it will default to 8000;
 * --mp Toggles multithreading; 
-* --debug Toggles debugging output in tornado, Multithreading is turned off whenever this argument is used.  
+* --debug Toggles debugging output in logs, Multithreading is turned off whenever this argument is used.
+* --maintain Toggles maintainence mode when you wish to take the site offline, i.e. during game maintainence. 
  
 Additional options are available as environment variables. Enter these options as a single line delimited by semicolons in  the “environment=” field. 
 * OOI_KCS_DOMAIN: Cache redirection to another domain over HTTP;
