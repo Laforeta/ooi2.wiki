@@ -22,7 +22,6 @@ Clone OOI from source repository:
 
     cd /srv
     git clone https://github.com/Laforeta/ooi2.git
-    git checkout translation
 
 Generate a virtualenv for OOI (because Python2 cannot into Python3):
 
@@ -97,7 +96,7 @@ The configuration file should contain the following fields:
 
     [program:ooi2]
     command=/srv/ooi2/bin/python3 /srv/ooi2/ooi.py
-    environment=OOI_SECRET=%Use a strong randomised password for this string%
+    environment=OOI_SECRET="$random_secret_passphrase"
     directory=/srv/ooi2
     autostart=true
     autorestart=true
@@ -105,7 +104,7 @@ The configuration file should contain the following fields:
 
 ooi.py is the main executable script and accepts the following launch arguments:
 
-* --port TCP port number used by the internal proxy controlled by OOI, port 8000 is used by default if not specified;
+* --port=$TCP_port_number TCP port number OOI will listen for requests, if not specified it will default to 8000;
 * --mp Toggles multithreading; 
 * --debug Toggles debugging output in tornado, Multithreading is turned off whenever this argument is used.  
  
@@ -119,13 +118,13 @@ Restart supervisor after you have finished editing the config files:
 
     service supervisor restart
     
-If the –mp argument is used to start OOI, additional stops needs to be performed to restart the service reliably: 
+If the –mp argument is used to start OOI, it is highly recommended to manually kill all processes spawned by python between restarts: 
 
     service supervisor stop
     killall python3
     service supervisor start
     
-Note that error logs will be saved to
+Note that error logs will be saved to in filenames beginning with ooi2-stderr...
 
     /var/log/supervisor/ 
 
